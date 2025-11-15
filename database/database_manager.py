@@ -22,7 +22,7 @@ class DatabaseManager:
         """
         Save a complete movement session to database
         """
-        if not self.db:
+        if self.db is None:
             print("Database not connected - session not saved")
             return None
 
@@ -38,7 +38,7 @@ class DatabaseManager:
         """
         Retrieve user's movement sessions
         """
-        if not self.db:
+        if self.db is None:
             return []
 
         query = {'user_id': user_id}
@@ -58,7 +58,7 @@ class DatabaseManager:
         """
         Update user profile with latest session data
         """
-        if not self.db:
+        if self.db is None:
             return
 
         try:
@@ -96,7 +96,7 @@ class DatabaseManager:
         """
         Get comprehensive analytics for a user
         """
-        if not self.db:
+        if self.db is None:
             return None
 
         try:

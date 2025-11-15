@@ -7,44 +7,54 @@ This is a Sovereign AI movement engine that understands upper-body biomechanics 
 - Generic Physio Arm Raise / Stretch
 - Cricket Bowling Arm Path
 
-The engine provides real-time detection, correction, adjustment, and injury prevention through computer vision and AI.
+**Mission**: Detect → Correct → Adjust → Prevent injury in real time. This unified model works on camera → video input (mobile/laptop/multi-cam) and will eventually power sports excellence, physiotherapy, robotic prosthetics, and biomechanical healing.
+
+**Deadline**: 9 November 2025
+**Submission**: Vinayak (Task Bank) only
 
 ## Architecture
 
 ### Core Components
-- **Pose Estimation** (`modules/pose_estimator.py`): MediaPipe-based joint detection
-- **Kinematics** (`modules/kinematics.py`): Angle calculations between joints
-- **Reference Trajectories** (`modules/reference_trajectories.py`): Gold standard movement patterns
-- **Movement Scoring** (`modules/movement_scorer.py`): Real-time quality assessment
-- **Database Layer** (`database/`): MongoDB Atlas integration for session logging
-- **KSML Tokens** (`ksml/ksml_tokens.py`): Semantic movement language for AI processing
+- **Pose Estimation** (`modules/pose_estimator.py`): MediaPipe-based joint detection for upper body (shoulder, elbow, wrist)
+- **Kinematics** (`modules/kinematics.py`): Angle calculations between joints using 3D vector math
+- **Reference Trajectories** (`modules/reference_trajectories.py`): Gold standard movement patterns for 4 archetypes
+- **Movement Scoring** (`modules/movement_scorer.py`): Real-time quality assessment vs reference ranges
+- **Database Layer** (`database/`): MongoDB Atlas integration for session logging and user profiles
+- **KSML Tokens** (`ksml/ksml_tokens.py`): Semantic movement language for AI processing and decisions
 
 ### Pipeline Flow
-1. **Input**: Video/camera feed
-2. **Detection**: Upper body joint positions (shoulder, elbow, wrist)
-3. **Analysis**: Calculate joint angles and movement trajectories
-4. **Scoring**: Compare against archetype-specific reference patterns
-5. **Feedback**: Generate corrections and recommendations
-6. **Logging**: Store session data in MongoDB
-7. **Output**: Real-time console feedback + KSML tokens
+1. **Input**: Video/camera feed (supports webcam, video files, multi-camera)
+2. **Detection**: Upper body joint positions (shoulder, elbow, wrist) via MediaPipe
+3. **Analysis**: Calculate joint angles using kinematics (shoulder-elbow-wrist angles)
+4. **Scoring**: Compare against archetype-specific reference patterns (0-100 score)
+5. **Feedback**: Generate corrections, recommendations, and KSML semantic tokens
+6. **Logging**: Store session data, frame-by-frame angles, scores in MongoDB Atlas
+7. **Output**: Real-time console feedback + structured KSML tokens for AI processing
 
-## Installation
+### Integration Points
+- **VR Ready**: Modular hooks for Yaseen's VR system (`add_vr_subscriber()`)
+- **InsightFlow Ready**: Placeholder hooks for advanced analytics (`add_insightflow_hook()`)
+- **Future RL**: Pipeline designed for reinforcement learning adaptive difficulty
+
+## Installation & Setup
 
 ### Prerequisites
 - Python 3.8+
-- MongoDB Atlas account (optional, falls back to local MongoDB)
+- MongoDB Atlas account (optional - falls back to local MongoDB)
 
-### Setup
+### Quick Start
 ```bash
-# Clone repository
-git clone <repository-url>
-cd sports-task-1
-
 # Install dependencies
 pip install -r requirements.txt
 
-# Set MongoDB connection (optional)
+# Set MongoDB Atlas connection (optional)
 export MONGODB_ATLAS_URI="your-mongodb-atlas-connection-string"
+
+# Run webcam demo
+python src/main_pipeline.py --archetype swimming_freestyle
+
+# Run with video file
+python src/main_pipeline.py --video path/to/video.mp4 --archetype pickleball_stroke
 ```
 
 ## Usage
@@ -149,19 +159,31 @@ sports-task-1/
 3. Update command-line argument choices
 4. Test with sample movements
 
-## Performance Considerations
-- Processes every 2nd frame for real-time performance
-- Modular design allows for distributed processing
-- Database operations are asynchronous where possible
+## Performance & Technical Notes
+- **Real-time Processing**: Analyzes every 2nd frame for optimal performance
+- **Modular Architecture**: Components can be distributed across systems
+- **Database Async**: Operations designed for non-blocking performance
+- **Multi-Platform**: Works on mobile, laptop, and multi-camera setups
+- **VR-Ready**: Hooks prepared for real-time VR feedback integration
 
-## Future Enhancements
-- RL-based adaptive difficulty adjustment
-- Multi-camera support for 3D pose estimation
-- Advanced injury prediction models
-- Integration with professional coaching systems
+## Future Roadmap (Post-Nov 9)
+- **RL Integration**: Reinforcement learning for adaptive difficulty adjustment
+- **Multi-Camera**: 3D pose estimation with multiple camera inputs
+- **Injury Prediction**: Advanced ML models for injury risk assessment
+- **Professional Integration**: Connect with coaching systems and biomechanical analysis tools
+- **VR Deployment**: Full integration with Yaseen's VR movement training system
+- **InsightFlow Analytics**: Advanced performance analytics and trend prediction
 
-## License
-[Add appropriate license information]
+## Learning Outcomes
+This project takes you from beginner → intermediate in:
+- Computer vision and pose estimation (MediaPipe/OpenPose)
+- Biomechanical kinematics and angle calculations
+- Python/Node.js pipeline development
+- MongoDB Atlas database design and integration
+- Real-time AI feedback systems
+- Semantic token architectures (KSML)
 
-## Contributing
-[Add contribution guidelines]
+## License & Submission
+**Deadline**: 9 November 2025
+**Submission Path**: Vinayak (Task Bank) only
+[Internal project - no public license]
